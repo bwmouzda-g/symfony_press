@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<main class="container">
+  <section class="hero">
+    <h1>SymfonyPress</h1>
+    <p>Les derniers articles</p>
+  </section>
+
+  {% if categories is defined and categories|length %}
+    <nav class="tags" aria-label="Catégories">
+      <ul class="tags__list">
+        {% for category in categories %}
+          <li>
+            <a class="tag" href="{{ path('category_show', { slug: category.slug }) }}">
+              {{ category.name }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  <section class="grid" aria-label="Liste des articles">
+    {% for article in articles %}
+      {% include 'components/article_card.html.twig' with { article: article } %}
+    {% else %}
+      <p role="alert">Aucun article pour le moment.</p>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel article{% endblock %}
+
+{% block body %}
+<main>
+    <header>
+        <h1>Créer un article</h1>
+    </header>
+
+    <section aria-label="Formulaire de création d'article">
+        {{ form_start(form) }}
+
+            {{ form_errors(form) }}
+
+            {{ form_row(form.title) }}
+            {{ form_row(form.content) }}
+            {{ form_row(form.category) }}
+
+            <button type="submit" aria-label="Enregistrer l'article">
+                Enregistrer
+            </button>
+
+        {{ form_end(form) }}
+
+        <p>
+            <a href="{{ path('home') }}">← Retour à l’accueil</a>
+        </p>
+    </section>
+</main>
+{% endblock %}

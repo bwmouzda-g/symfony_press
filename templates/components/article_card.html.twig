@@ -1,0 +1,21 @@
+<article class="card">
+  <a class="card__link" href="{{ path('article_show', { slug: article.slug }) }}">
+    <header class="card__header">
+      <h2 class="card__title">{{ article.title }}</h2>
+
+      {% if article.createdAt is defined and article.createdAt %}
+        <p class="card__meta">
+          <time datetime="{{ article.createdAt|date('c') }}">
+            {{ article.createdAt|date('d/m/Y') }}
+          </time>
+        </p>
+      {% endif %}
+    </header>
+
+    {% if article.content is defined and article.content %}
+      <p class="card__excerpt">
+        {{ article.content|striptags|slice(0, 140) ~ (article.content|length > 140 ? '…' : '') }}
+      </p>
+    {% endif %}
+  </a>
+</article>

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+<main class="container">
+  <article class="page">
+    <header class="page__header">
+      <h1>{{ article.title }}</h1>
+
+      {% if article.category is defined and article.category %}
+        <p class="page__meta">
+          Catégorie :
+          <a href="{{ path('category_show', { slug: article.category.slug }) }}">
+            {{ article.category.name }}
+          </a>
+        </p>
+      {% endif %}
+    </header>
+
+    <section class="page__content">
+      {{ article.content|raw }}
+    </section>
+  </article>
+</main>
+{% endblock %}

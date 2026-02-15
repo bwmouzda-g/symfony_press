@@ -1,0 +1,37 @@
+<header class="site-header">
+    {% set currentRoute = app.request.attributes.get('_route') %}
+
+    <div class="navbar">
+        <a class="brand" href="{{ path('home') }}">SymfonyPress</a>
+
+        <nav class="nav" aria-label="Navigation principale">
+            <a
+                class="btn"
+                href="{{ path('home') }}"
+                {% if currentRoute == 'home' %}
+                    aria-current="page"
+                {% endif %}
+            >
+                Accueil
+            </a>
+
+            {% if app.user %}
+                <a class="btn" href="{{ path('article_index') }}">
+                    Admin
+                </a>
+
+                <a class="btn" href="{{ path('app_logout') }}">
+                    Déconnexion
+                </a>
+            {% else %}
+                <a class="btn" href="{{ path('app_login') }}">
+                    Connexion
+                </a>
+
+                <a class="btn" href="{{ path('app_register') }}">
+                    Inscription
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

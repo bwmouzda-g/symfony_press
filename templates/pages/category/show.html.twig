@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block body %}
+<main class="container">
+  <section class="hero">
+    <h1>{{ category.name }}</h1>
+    <p>Articles dans cette catégorie</p>
+  </section>
+
+  <section class="grid" aria-label="Articles de la catégorie">
+    {% for article in articles %}
+      {% include 'components/article_card.html.twig' with { article: article } %}
+    {% else %}
+      <p role="alert">Aucun article dans cette catégorie.</p>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
